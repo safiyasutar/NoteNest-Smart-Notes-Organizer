@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-lavender-50 text-slate-800 transition-colors duration-300 dark:bg-[#110d1b] dark:text-slate-100;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  ::selection {
+    @apply bg-lavender-300/60 text-lavender-950 dark:bg-lavender-600/50 dark:text-white;
+  }
+}
+
+@layer components {
+  .bg-mesh-light {
+    background-color: #faf8ff;
+    background-image:
+      radial-gradient(at 15% 15%, rgba(196, 181, 253, 0.35) 0px, transparent 50%),
+      radial-gradient(at 85% 10%, rgba(244, 182, 232, 0.25) 0px, transparent 45%),
+      radial-gradient(at 70% 85%, rgba(167, 139, 250, 0.22) 0px, transparent 50%);
+  }
+
+  .dark .bg-mesh-light {
+    background-color: #110d1b;
+    background-image:
+      radial-gradient(at 15% 15%, rgba(109, 40, 217, 0.25) 0px, transparent 50%),
+      radial-gradient(at 85% 10%, rgba(168, 85, 247, 0.16) 0px, transparent 45%),
+      radial-gradient(at 70% 85%, rgba(76, 29, 149, 0.28) 0px, transparent 50%);
+  }
+
+  .glass-card {
+    @apply rounded-2xl border border-lavender-200/70 bg-white/80 backdrop-blur-xl shadow-soft-card transition-all duration-300 dark:border-lavender-800/40 dark:bg-[#1b142a]/80;
+  }
+
+  .glass-card-hover {
+    @apply glass-card hover:-translate-y-0.5 hover:border-lavender-300 hover:shadow-glass dark:hover:border-lavender-600/60;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-lavender-600 to-purple-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-lavender-500/25 transition-all duration-200 hover:from-lavender-700 hover:to-purple-700 hover:shadow-lg hover:shadow-lavender-500/30 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-lavender-200 bg-white/90 px-4 py-2.5 text-sm font-semibold text-lavender-800 shadow-sm transition-all duration-200 hover:border-lavender-300 hover:bg-lavender-50 active:scale-[0.98] dark:border-lavender-700/60 dark:bg-lavender-950/50 dark:text-lavender-200 dark:hover:bg-lavender-900/50;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-lavender-200/90 bg-white/90 px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 outline-none transition-all focus:border-lavender-500 focus:ring-4 focus:ring-lavender-500/15 dark:border-lavender-800/60 dark:bg-[#161024]/90 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-lavender-400 dark:focus:ring-lavender-500/20;
+  }
+}
+
+/* Rich text editor and note content styling */
+.note-editor-content h1 {
+  @apply mb-3 mt-4 font-display text-2xl font-bold text-slate-900 dark:text-white;
+}
+.note-editor-content h2 {
+  @apply mb-2.5 mt-3.5 font-display text-xl font-bold text-slate-800 dark:text-slate-100;
+}
+.note-editor-content h3 {
+  @apply mb-2 mt-3 font-display text-lg font-semibold text-slate-800 dark:text-slate-100;
+}
+.note-editor-content p {
+  @apply mb-2.5 leading-relaxed;
+}
+.note-editor-content ul {
+  @apply mb-3 ml-6 list-disc space-y-1;
+}
+.note-editor-content ol {
+  @apply mb-3 ml-6 list-decimal space-y-1;
+}
+.note-editor-content blockquote {
+  @apply my-3 border-l-4 border-lavender-400 bg-lavender-50/70 px-4 py-2 italic text-slate-700 dark:bg-lavender-950/40 dark:text-slate-300;
+}
+.note-editor-content:empty:before {
+  content: attr(data-placeholder);
+  @apply pointer-events-none text-slate-400 dark:text-slate-500;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.45);
+}
